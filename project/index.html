@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Modern Quiz Platform</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="header">
+            <h1 class="logo">QuizLab</h1>
+            <div class="header-controls">
+                <label class="switch">
+                    <input id="soundToggle" type="checkbox" checked />
+                    <span class="slider small"></span>
+                </label>
+                <span class="small-label">Sound</span>
+
+                <button id="themeToggle" class="btn icon-btn" aria-label="Toggle theme" type="button">🌓</button>
+            </div>
+        </header>
+
+        <main id="startScreen" class="card center-card">
+            <h2>Welcome to QuizLab</h2>
+
+            <div class="form-row">
+                <label for="userName">Your name</label>
+                <input id="userName" type="text" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-row">
+                <label for="categorySelect">Pick category</label>
+                <select id="categorySelect"></select>
+            </div>
+
+            <div class="form-row grid-2">
+                <div>
+                    <label for="questionCount">Questions (max)</label>
+                    <input id="questionCount" type="number" min="1" max="50" value="10" />
+                </div>
+                <div>
+                    <label for="timePerQ">Time per quiz (sec)</label>
+                    <input id="timePerQ" type="number" min="10" max="3600" value="120" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <button id="startBtn" class="btn primary" type="submit">Start Quiz</button>
+            </div>
+
+            <div class="small muted links-container">
+                <a href="#" id="viewLeaderboard">View Leaderboard</a> 
+                 <a href="#" id="openSample">View Sample Questions</a>
+            </div>
+        </main>
+
+        <section id="quizScreen" class="hidden container">
+            <div class="quiz-top">
+                <div class="user-info">
+                    <div id="userDisplay" class="muted">Player</div>
+                    <div id="categoryDisplay" class="muted">Category</div>
+                </div>
+
+                <div class="timer-wrap">
+                    <div id="timer" class="timer">02:00</div>
+                    <div id="timerBar" class="timer-bar"><div id="timerBarFill"></div></div>
+                </div>
+            </div>
+
+            <div id="progressWrap" class="progress-wrap">
+                <div id="progressBar" class="progress-bar"><div id="progressFill"></div></div>
+                <div id="progressText" class="progress-text">0 / 0</div>
+            </div>
+
+            <div id="questionCard" class="card question-card fade-in">
+                <div class="qtop">
+                    <div id="qIndex" class="q-index">1</div>
+                    <div id="qType" class="q-type muted">MCQ</div>
+                </div>
+
+                <div id="qText" class="q-text">Question text</div>
+
+                <div id="qImageWrap" class="q-image-wrap hidden">
+                    <img id="qImage" src="" alt="Question image" />
+                </div>
+
+                <form id="optionsForm" class="options-list"></form>
+
+                <div class="controls">
+                    <button id="skipBtn" class="btn ghost" type="button">Skip</button>
+                    <button id="prevBtn" class="btn ghost" type="button">Previous</button>
+                    <button id="nextBtn" class="btn primary" type="button">Next</button>
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="reviewSkippedBtn" class="btn" type="button">Review Skipped</button>
+                <button id="submitBtn" class="btn danger" type="button">Submit Quiz</button>
+            </div>
+        </section>
+
+        <section id="resultScreen" class="hidden container">
+            <div class="card">
+                <h2>Results</h2>
+                <div id="summary" class="summary"></div>
+                <div class="result-actions">
+                    <button id="saveScoreBtn" class="btn primary" type="button">Save to Leaderboard</button>
+                    <button id="restartBtn" class="btn" type="button">Take Another Quiz</button>
+                    <button id="goHomeBtn" class="btn ghost" type="button">Home</button>
+                </div>
+            </div>
+
+            <div id="reviewList" class="card review-list"></div>
+        </section>
+
+        <div id="leaderboardModal" class="modal hidden">
+            <div class="modal-card card">
+                <h3>Leaderboard</h3>
+                <div id="leaderboardContent"></div>
+                <div class="modal-actions">
+                    <button id="closeLeaderboard" class="btn" type="button">Close</button>
+                    <button id="clearLeaderboard" class="btn ghost" type="button">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="skippedModal" class="modal hidden">
+            <div class="modal-card card">
+                <h3>Skipped Questions</h3>
+                <div id="skippedList"></div>
+                <div class="modal-actions">
+                    <button id="closeSkipped" class="btn" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="sampleModal" class="modal hidden">
+            <div class="modal-card card">
+                <h3>Sample Questions JSON</h3>
+                <pre id="sampleContent" class="mono"></pre>
+                <div class="modal-actions">
+                    <button id="closeSample" class="btn" type="button">Close</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

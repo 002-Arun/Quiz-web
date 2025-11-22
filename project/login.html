@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login - Quiz Exam</title>
+    <style>
+      :root {
+        --primary-color: #6a11cb;
+        --secondary-color: #2575fc;
+        --text-color: #333;
+        --input-bg: rgba(255, 255, 255, 0.7);
+        --card-bg-light: rgba(255, 255, 255, 0.15);
+        --card-border: rgba(255, 255, 255, 0.4);
+        --transition-speed: 0.3s;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-color);
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 400px;
+        padding: 40px;
+        border-radius: 20px;
+        background: var(--card-bg-light);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border: 1px solid var(--card-border);
+        animation: fadeIn 0.8s ease-out;
+        box-sizing: border-box;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .login-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 30px;
+        background: linear-gradient(90deg, #fff, #a2d2ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .login-input {
+        width: 100%;
+        padding: 15px 20px;
+        margin: 15px 0;
+        font-size: 1.05rem;
+        border-radius: 12px;
+        border: 1px solid var(--card-border);
+        background: var(--input-bg);
+        color: var(--text-color);
+        transition: all var(--transition-speed);
+        box-sizing: border-box;
+      }
+
+      .login-input::placeholder {
+        color: #777;
+      }
+
+      .login-input:focus {
+        border-color: var(--secondary-color);
+        box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.3);
+        outline: none;
+        background: white;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(90deg, #2575fc, #6a11cb);
+        color: white;
+        margin-top: 20px;
+        transition: all var(--transition-speed);
+        box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 117, 252, 0.6);
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+      }
+
+      .login-footer {
+        text-align: center;
+        font-size: 0.95rem;
+        margin-top: 25px;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2 class="login-title">🎓 Student Portal</h2>
+      <input
+        type="text"
+        class="login-input"
+        id="studentId"
+        placeholder="Enter Student ID"
+      />
+      <input
+        type="password"
+        class="login-input"
+        id="password"
+        placeholder="Enter Password"
+      />
+      <button class="login-btn" onclick="lgn()">Login Now</button>
+      <p class="login-footer">Only registered students can access the quiz. All Rights Reserved.</p>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
